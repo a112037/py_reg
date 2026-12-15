@@ -13,14 +13,16 @@ class Region:
     """
         An object to collect regions and write region files. \\
         The parameters and arguments are the same as SAOImageDS9 (ds9). 
-        - attributes:
+        ### Parameters:
             - header: header in the region file for ds9.
             - frame: coordinates frame. e.g., physical, image, fk4, fk5, icrs, etc.
             - indexing: "0" or "1", represent 0-based or 1-based indexing, respectively. 
                     the default is 0-based, as the convention in Python. 
                     only used if the not using WCS frames.
-            - draw: a class equiped with methods for drawing ds9 objects.
+        ### Attribute:
             - regions: a list contains all region objects (in string).
+        ### Class: 
+            - draw: a class equiped with methods for drawing ds9 objects.
             
     """
     
@@ -29,7 +31,7 @@ class Region:
             "color": "green", 
             "dashlist":"8 3", 
             "width":1, 
-            "font":"helvetica 10 normal roman",
+            "font":"\"helvetica 10 normal roman\"",
             "select":1,
             "highlite":1, 
             "dash":0,
@@ -78,7 +80,7 @@ class Region:
             f.write("# Region file format: DS9 version 4.1\n")
             f.write("global ")
             for key in self.header:
-                f.write(f"{key}={self.header[key]}\n")
+                f.write(f"{key}={self.header[key]} ")
             f.write("\n")
             f.write(f"{self.frame}\n")
 

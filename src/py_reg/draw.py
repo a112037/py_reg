@@ -17,9 +17,12 @@ def _add_unit(unit:str|None) -> str:
 
 def _add_args(args:dict|None) -> str:
     if isinstance(args, dict):
+        args_cp = args.copy()
         txt = "# "
-        for key in args:
-            txt += f"{key}={args[key]} "
+        for key in args_cp:
+            if key == "text":
+                args_cp[key] = f"{{{args_cp[key]}}}"
+            txt += f"{key}={args_cp[key]} "
         return txt
     else:
         return ""
@@ -80,8 +83,10 @@ class Draw:
 
         # calculate vector length and direction
         vec_length = np.hypot(d_ra, d_dec)
-        pos_angle = np.degrees(np.arctan2(d_ra, d_dec)) % 360.0
-        ds9_angle = (90 - pos_angle) % 360.0
+                                                                # pos_angle = np.degrees(np.arctan2(d_ra, d_dec)) % 360.0
+                                                                # ds9_angle = (90 - pos_angle) % 360.0
+        x, y = -d_ra, d_dec       # map to x-y plane
+        ds9_angle = np.arctan2(y, x) * 180/np.pi
 
         txt = f"vector({x0}, {y0}, {vec_length}\", {ds9_angle}) {_add_args(args)}"
         self.reg.regions.append(txt)
