@@ -22,7 +22,7 @@ def plot_image(
     colorbar:bool=False, 
     rotate_yticklabel:float=0, 
     cmap:str="gray_r",
-    scale:int=98) -> matplotlib.figure.Figure|None:
+    scale:int=98) -> matplotlib.figure.Figure:
     """
         Plot a 2D image.
         ### Parameters:
@@ -37,6 +37,16 @@ def plot_image(
             - scale: the scale to clip the intensity range.
         ### Return:
             - matplotlib figure
+
+        ### Notes:
+            - Use the following codes to remove coordinate ticks:
+                ``
+                    fig = plot_img(data, ...)
+                    fig.gca().set_axis_off()
+                    fig.savefig("test.pdf", dpi=500,
+                        bbox_inches='tight', pad_inches=0)
+                ``
+
     """
     warnings.filterwarnings('ignore', category=FITSFixedWarning)
 
@@ -158,12 +168,12 @@ def plot_image(
         pad = 0
     ax.coords['dec'].set_ticklabel(rotation=rotate_yticklabel, horizontalalignment='right', rotation_mode='anchor', pad=pad)
     fig.set_size_inches(*fig.get_size_inches()*1.5)
-    # ax.tick_params(width=1, )
+    ax.tick_params(width=1, length=8)
+    ax.tick_params(which="minor", length=4)
     # ax.tick_params(which="minor",)
     # ax.set_xlabel("Right Ascension (J2000)", fontsize=10)
     # ax.set_ylabel("Declination (J2000)", fontsize=10)
     # ax.tick_params(width=1, length=8)
-    # ax.tick_params(which="minor", length=4)
     ########################
 
     return fig
